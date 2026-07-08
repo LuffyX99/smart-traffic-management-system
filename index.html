@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Traffic Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="dashboard">
+      <div class="title-block">
+        <p class="eyebrow">DSA mini project</p>
+        <h1>Smart Traffic Management System</h1>
+        <p class="summary">
+          Dynamic signal control using queue processing for vehicles and hash lookup for lane statistics.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat">
+          <span>Total waiting</span>
+          <strong id="totalWaiting">0</strong>
+        </article>
+        <article class="stat">
+          <span>Active green</span>
+          <strong id="activeLane">North</strong>
+        </article>
+        <article class="stat">
+          <span>Emergency lane</span>
+          <strong id="emergencyLane">None</strong>
+        </article>
+        <article class="stat">
+          <span>Peak dataset lane</span>
+          <strong id="peakLane">North</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="traffic-layout" aria-label="Traffic intersection simulation">
+      <div class="road road-vertical"></div>
+      <div class="road road-horizontal"></div>
+      <div class="intersection">
+        <div class="signal signal-north" id="signalNorth"></div>
+        <div class="signal signal-east" id="signalEast"></div>
+        <div class="signal signal-south" id="signalSouth"></div>
+        <div class="signal signal-west" id="signalWest"></div>
+      </div>
+
+      <article class="lane lane-north" data-lane="North">
+        <header>
+          <h2>North</h2>
+          <span id="northCount">0</span>
+        </header>
+        <div class="queue" id="northQueue"></div>
+      </article>
+
+      <article class="lane lane-east" data-lane="East">
+        <header>
+          <h2>East</h2>
+          <span id="eastCount">0</span>
+        </header>
+        <div class="queue" id="eastQueue"></div>
+      </article>
+
+      <article class="lane lane-south" data-lane="South">
+        <header>
+          <h2>South</h2>
+          <span id="southCount">0</span>
+        </header>
+        <div class="queue" id="southQueue"></div>
+      </article>
+
+      <article class="lane lane-west" data-lane="West">
+        <header>
+          <h2>West</h2>
+          <span id="westCount">0</span>
+        </header>
+        <div class="queue" id="westQueue"></div>
+      </article>
+    </section>
+
+    <section class="control-panel">
+      <div class="panel-section">
+        <h2>Add Vehicle</h2>
+        <div class="form-row">
+          <label for="laneSelect">Lane</label>
+          <select id="laneSelect">
+            <option>North</option>
+            <option>East</option>
+            <option>South</option>
+            <option>West</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="vehicleType">Type</label>
+          <select id="vehicleType">
+            <option value="car">Car</option>
+            <option value="bus">Bus</option>
+            <option value="bike">Bike</option>
+            <option value="ambulance">Ambulance</option>
+          </select>
+        </div>
+        <button id="addVehicleBtn" class="primary-btn">Add to Queue</button>
+      </div>
+
+      <div class="panel-section">
+        <h2>Signal Control</h2>
+        <div class="button-grid">
+          <button id="autoBtn">Auto Step</button>
+          <button id="runBtn">Run</button>
+          <button id="pauseBtn">Pause</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="panel-section wide">
+        <h2>Hash Table: Lane Traffic Records</h2>
+        <div class="hash-table" id="hashTable"></div>
+      </div>
+
+      <div class="panel-section wide">
+        <h2>Dataset Analysis</h2>
+        <div class="analysis-grid" id="analysisGrid"></div>
+        <div class="dataset-table" id="datasetTable"></div>
+      </div>
+
+      <div class="panel-section wide">
+        <h2>Algorithm Log</h2>
+        <ol class="log" id="logList"></ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

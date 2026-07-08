@@ -1,0 +1,17 @@
+time_slot,lane,vehicle_count,avg_wait_seconds,emergency_count,congestion_level
+08:00-08:15,North,18,42,0,Medium
+08:00-08:15,East,11,26,0,Low
+08:00-08:15,South,24,58,1,High
+08:00-08:15,West,15,33,0,Medium
+08:15-08:30,North,21,49,0,High
+08:15-08:30,East,14,31,0,Medium
+08:15-08:30,South,27,66,1,High
+08:15-08:30,West,17,40,0,Medium
+08:30-08:45,North,29,72,1,High
+08:30-08:45,East,16,38,0,Medium
+08:30-08:45,South,23,54,0,High
+08:30-08:45,West,19,44,0,Medium
+08:45-09:00,North,26,63,0,High
+08:45-09:00,East,13,29,0,Low
+08:45-09:00,South,20,47,0,Medium
+08:45-09:00,West,22,51,1,High
